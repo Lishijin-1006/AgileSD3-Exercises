@@ -21,4 +21,18 @@ public class CalculatorTest {
     void testDivideByZeroIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> calculator.divide(12, 0));
     }
+    @Test
+    void testDivideNegative() {
+        assertEquals(-4, calculator.divide(-12, 3));
+    }
+
+    @Test
+    void testDivideRoundsDown() {
+        assertEquals(3, calculator.divide(7, 2));
+    }
+
+    @Test
+    void testDivideZeroByNumber() {
+        assertEquals(0, calculator.divide(0, 5));
+    }
 }
