@@ -8,7 +8,10 @@ public class BankAccount {
     }
 
     public void deposit(int amount) {
-        // TODO: implement after writing tests
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        balance += amount;
     }
 
     public void withdraw(int amount) {
