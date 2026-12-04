@@ -8,19 +8,21 @@ public class BankAccount {
     }
 
     public void deposit(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
-        }
+        validateAmount(amount);
         balance += amount;
     }
 
     public void withdraw(int amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
-        }
+        validateAmount(amount);
         if (amount > balance) {
             throw new IllegalArgumentException("Insufficient funds");
         }
         balance -= amount;
+    }
+
+    private void validateAmount(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
     }
 }
