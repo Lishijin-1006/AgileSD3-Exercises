@@ -17,4 +17,8 @@ public class CalculatorTest {
     void testDivideReturnsCorrectResult() {
         assertEquals(4, calculator.divide(12, 3));
     }
+    @Test
+    void testDivideByZeroIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> calculator.divide(12, 0));
+    }
 }
