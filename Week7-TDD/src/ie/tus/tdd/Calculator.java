@@ -15,6 +15,6 @@ public class Calculator {
     }
 
     public int divide(int firstNumber, int secondNumber) {
-        return 0; // temporary stub
+        return firstNumber / secondNumber;
     }
 }
